@@ -1,12 +1,11 @@
-// firebaseConfig.js
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { initializeApp } from 'firebase/app';
-// Yeni: Kalıcı hafıza destekli Auth kurulumu için gerekli modüller
-import AsyncStorage from '@react-native-async-storage/async-storage'; // Kurduğumuz paket
 import { getReactNativePersistence, initializeAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAFHiPs9T865-3thGyJA241U9ZUKDYEya4",
+  // Artık anahtarımız kodun içinde değil, güvenli .env dosyasında!
+  apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY, 
   authDomain: "naturia-b6aff.firebaseapp.com",
   projectId: "naturia-b6aff",
   storageBucket: "naturia-b6aff.firebasestorage.app",
@@ -17,7 +16,6 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 
-// SİHİR BURADA: Firebase'e "Kullanıcıları AsyncStorage kullanarak hatırla" diyoruz
 export const auth = initializeAuth(app, {
   persistence: getReactNativePersistence(AsyncStorage)
 });
