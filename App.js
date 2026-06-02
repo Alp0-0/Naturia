@@ -1,57 +1,63 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { NavigationContainer } from '@react-navigation/native';
-import { StyleSheet, Text, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { ActivityIndicator, View } from 'react-native';
 
-// Geçici Ekranlarımız
-function MapScreen() {
-  return (
-    <View style={styles.container}>
-      <Text style={styles.text}>🗺️ Naturia Keşif Haritası Yakında Burada!</Text>
-    </View>
-  );
-}
+// --- FİREBASE & CONTEXT ---
+import { onAuthStateChanged } from 'firebase/auth';
+import { auth } from './firebaseConfig';
+import { GameProvider } from './src/context/GameContext';
 
-function CameraScreen() {
-  return (
-    <View style={styles.container}>
-      <Text style={styles.text}>📸 Yapay Zeka Doğa Kamerası Yakında Burada!</Text>
-    </View>
-  );
-}
-
-function AvatarScreen() {
-  return (
-    <View style={styles.container}>
-      <Text style={styles.text}>👤 Avatar ve Doğa Kredisi Mağazası Yakında Burada!</Text>
-    </View>
-  );
-}
+// --- EKRANLAR (SCREENS) ---
+import AuthScreen from './src/screens/AuthScreen';
+import CameraScreen from './src/screens/CameraScreen';
+import LeaderboardScreen from './src/screens/LeaderboardScreen';
+import MapScreen from './src/screens/MapScreen';
+import ProfileScreen from './src/screens/ProfileScreen';
 
 const Tab = createBottomTabNavigator();
 
 export default function App() {
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    // Kullanıcı oturumunu dinleyen ana mekanizma
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+      setLoading(false);
+    });
+    return unsubscribe;
+  }, []);
+
+  if (loading) {
+    return (
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+        <ActivityIndicator size="large" color="#2ecc71" />
+      </View>
+    );
+  }
+
   return (
-    <NavigationContainer>
-      {/* Tırnak işaretleri kaldırıldı ve doğru sözdizimi uygulandı */}
-      <Tab.Navigator screenOptions={{ tabBarActiveTintColor: '#2ecc71' }}>
-        <Tab.Screen name="Harita" component={MapScreen} />
-        <Tab.Screen name="Kamera" component={CameraScreen} />
-        <Tab.Screen name="Profil" component={AvatarScreen} />
-      </Tab.Navigator>
-    </NavigationContainer>
+    <GameProvider>
+      <NavigationContainer>
+        {user ? (
+          <Tab.Navigator 
+            screenOptions={{ 
+              tabBarActiveTintColor: '#2ecc71',
+              headerShown: false, // Daha modern bir görünüm için üst başlığı kapattık
+              tabBarStyle: { height: 60, paddingBottom: 10 }
+            }}
+          >
+            <Tab.Screen name="Harita" component={MapScreen} />
+            <Tab.Screen name="Kamera" component={CameraScreen} />
+            <Tab.Screen name="Sıralama" component={LeaderboardScreen} />
+            <Tab.Screen name="Profil" component={ProfileScreen} />
+          </Tab.Navigator>
+        ) : (
+          <AuthScreen />
+        )}
+      </NavigationContainer>
+    </GameProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#f5f6fa',
-  },
-  text: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#2f3640',
-  },
-});

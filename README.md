@@ -1,50 +1,32 @@
-# Welcome to your Expo app 👋
+# 🌿 Naturia: Doğa Keşif ve Oyunlaştırma Platformu
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+![React Native](https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Firebase](https://img.shields.io/badge/firebase-ffca28?style=for-the-badge&logo=firebase&logoColor=black)
+![Expo](https://img.shields.io/badge/expo-1C1E24?style=for-the-badge&logo=expo&logoColor=#D04A37)
 
-## Get started
+Naturia, kullanıcıları ekran başından kaldırıp fiziksel dünyaya ve doğaya yönlendirmeyi hedefleyen, lokasyon tabanlı ve oyunlaştırma (gamification) odaklı bir mobil uygulamadır.
 
-1. Install dependencies
+## 💡 Projenin Amacı ve İlham Kaynağı
+Teknoloji bağımlılığı üzerine geliştirilen **Nox** uzman sisteminin ortaya koyduğu bulgular göstermiştir ki; kullanıcıları ekrandan uzaklaştırmanın en etkili yolu, teknolojiyi yasaklamak değil, onu doğaya çıkmak için bir araca dönüştürmektir. Naturia, Dumlupınar Üniversitesi bünyesinde bu vizyonla geliştirilmiş yenilikçi bir çözümdür.
 
-   ```bash
-   npm install
-   ```
+## 🚀 Temel Özellikler (Oyun Döngüsü)
 
-2. Start the app
+*   **📍 Canlı Harita ve Keşif:** Firebase Firestore destekli global harita üzerinde doğa duraklarını ziyaret etme.
+*   **📸 Yapay Zeka Destekli Kamera (Gacha Sistemi):** Saatlik kotalarla sınırlandırılmış doğa fotoğrafı çekimleri. Algoritma %10 Efsanevi, %30 Nadir ve %60 Sıradan oranlarıyla kullanıcılara rastgele ödüller sunar.
+*   **⏳ Akıllı Bekleme Süresi (Cooldown):** Haritadaki durakların sömürülmesini engellemek için tasarlanmış 15 dakikalık session memory ve UI geri bildirimi.
+*   **🛒 Dinamik Ekonomi:** Kazanılan doğa kredileri ile alınabilen, envanter sistemine entegre mağaza ekipmanları.
+*   **✨ Mikro-Etkileşimler:** `Animated` API kullanılarak geliştirilmiş yaylanan butonlar ve pürüzsüz kayma efektleri (Spring Animations).
 
-   ```bash
-   npx expo start
-   ```
+## 🏗️ Mimari ve Teknik Altyapı (Clean Architecture)
 
-In the output, you'll find options to open the app in a
+Proje, sektör standartlarına uygun olarak modüler bir mimariyle (Separation of Concerns) inşa edilmiştir.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+```text
+src/
+├── components/     # Tekrar kullanılabilir UI bileşenleri (örn: AnimatedButton)
+├── context/        # Global state yönetimi (GameContext - Kredi ve Envanter)
+├── screens/        # Sayfa görünümleri (Map, Camera, Profile, vb.)
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+Global State: Uygulama içi ekonomi ve envanter yönetimi Context API ile merkezileştirilmiştir.
 
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Backend: Kimlik doğrulama için Firebase Auth, gerçek zamanlı veri senkronizasyonu için Firestore kullanılmıştır.
